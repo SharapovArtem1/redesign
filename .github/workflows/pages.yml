@@ -15,9 +15,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: osp-osm-test-transfer/osp-osm-codex-handoff/osp-osm-test
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,7 +23,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: osp-osm-test-transfer/osp-osm-codex-handoff/osp-osm-test/package-lock.json
+          cache-dependency-path: package-lock.json
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
@@ -35,7 +32,7 @@ jobs:
           NUXT_APP_BASE_URL: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: osp-osm-test-transfer/osp-osm-codex-handoff/osp-osm-test/.output/public
+          path: .output/public
 
   deploy:
     needs: build

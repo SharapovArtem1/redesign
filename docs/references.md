@@ -14,3 +14,5 @@
 - Codex MCP: https://developers.openai.com/codex/mcp
 - Figma MCP: https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/
 - Figma инструменты: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/
+- GitHub Pages для Nuxt: https://nuxt.com/deploy/github-pages
+- Workflow GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages

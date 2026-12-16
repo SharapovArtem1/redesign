@@ -42,9 +42,22 @@ const matchingRecords = computed(() => {
 const totalPages = computed(() => Math.max(1, Math.ceil(matchingRecords.value.length / pageSize)))
 const firstIndex = computed(() => (currentPage.value - 1) * pageSize)
 const visibleRecords = computed(() => matchingRecords.value.slice(firstIndex.value, firstIndex.value + pageSize))
-const countText = computed(() => visibleRecords.value.length > 0
-  ? `Показано с ${firstIndex.value + 1} по ${firstIndex.value + visibleRecords.value.length} из ${matchingRecords.value.length} записей`
-  : 'Показано 0 записей')
+const recordPluralRules = new Intl.PluralRules('ru-RU')
+const recordForms: Record<Intl.LDMLPluralRule, string> = {
+  zero: 'записей',
+  one: 'запись',
+  two: 'записи',
+  few: 'записи',
+  many: 'записей',
+  other: 'записи',
+}
+const countText = computed(() => {
+  const total = matchingRecords.value.length
+  const totalLabel = `${total} ${recordForms[recordPluralRules.select(total)]}`
+  if (totalPages.value === 1) return `Показано ${totalLabel}`
+  const last = firstIndex.value + visibleRecords.value.length
+  return `Показано с ${firstIndex.value + 1} по ${last} (всего ${totalLabel})`
+})
 
 function showExamples() {
   examplesOpen.value = hasRecords.value && !query.value
