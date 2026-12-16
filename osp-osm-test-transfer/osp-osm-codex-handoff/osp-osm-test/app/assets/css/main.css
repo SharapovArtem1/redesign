@@ -1,0 +1,74 @@
+@import "tailwindcss" source("../..");
+@import "./motion.css";
+
+@font-face {
+  font-family: Montserrat;
+  src: url('../fonts/montserrat.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  font-weight: 100 500;
+  size-adjust: 110.5%;
+  ascent-override: 87.6%;
+  descent-override: 22.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Montserrat Fallback';
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+  font-weight: 600 900;
+  size-adjust: 108.5%;
+  ascent-override: 89.2%;
+  descent-override: 23.1%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --color-osp-ink: #031e45;
+  --color-osp-blue: #004f74;
+  --color-osp-footer: #005b81;
+  --color-osp-light: #eff9fa;
+  --color-osp-border: #d8e3e9;
+  --color-osp-accent: #0086a1;
+  --color-osp-pale-accent: #b5ecf2;
+  --color-osp-description: #44484a;
+  --font-sans: Montserrat, 'Montserrat Fallback', Arial, sans-serif;
+}
+
+@utility osp-container {
+  width: min(100% - 2rem, 78rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 64rem) {
+  .osp-container {
+    width: min(100% - 8rem, 78rem);
+  }
+}
+
+.osp-arrow {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  flex: none;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.osp-arrow::after {
+  position: absolute;
+  top: 50%;
+  right: 1px;
+  width: 12px;
+  height: 12px;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  content: '';
+}

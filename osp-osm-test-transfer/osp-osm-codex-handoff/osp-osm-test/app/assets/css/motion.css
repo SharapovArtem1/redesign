@@ -1,0 +1,144 @@
+:root {
+  --motion-duration-control: 150ms;
+  --motion-duration-ui: 170ms;
+  --motion-duration-hover: 500ms;
+  --motion-duration-action: 300ms;
+  --motion-social-step: 50ms;
+  --motion-duration-marker: 5s;
+  --motion-duration-crossfade: 600ms;
+  --motion-duration-enter: 1000ms;
+  --motion-delay-short: 100ms;
+  --motion-delay-medium: 300ms;
+  --motion-delay-long: 900ms;
+  --motion-delay-map: 600ms;
+  --motion-stagger-step: 200ms;
+  --motion-stagger-step-narrow: 125ms;
+  --motion-ease-enter: cubic-bezier(.22, .61, .36, 1);
+  --motion-ease-ui: cubic-bezier(.25, .46, .45, .94);
+  --motion-ease-crossfade: ease-in-out;
+  --motion-reveal-distance: 24px;
+}
+
+@keyframes osp-zoom-in {
+  from { opacity: 0; scale: var(--motion-start-scale, 0.3); }
+  50% { opacity: 1; }
+  to { opacity: 1; scale: 1; }
+}
+
+@keyframes osp-fade-in-up {
+  from { opacity: 0; translate: 0 var(--motion-reveal-distance); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes osp-slide-up {
+  from { opacity: 0; translate: 0 calc(var(--motion-reveal-distance) * 1.5); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes osp-marker {
+  from { translate: -100% 0; }
+  to { translate: 700% 0; }
+}
+
+@keyframes osp-slide-in {
+  from { translate: var(--motion-start-x, -100%) 0; }
+  to { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  [data-reveal-state='pending'] [data-reveal] {
+    opacity: 0;
+  }
+
+  /* Start visible groups with the first CSS paint, before hydration. */
+  .motion-intro:not([data-reveal-state]) [data-reveal],
+  [data-reveal-state='playing'] [data-reveal] {
+    animation-name: var(--motion-reveal-effect);
+    animation-duration: var(--motion-duration-enter);
+    animation-timing-function: var(--motion-ease-enter);
+    animation-delay: calc(
+      var(--motion-reveal-delay, 0ms) + var(--motion-stagger-index, 0) * var(--motion-stagger-step)
+    );
+    animation-fill-mode: backwards;
+  }
+}
+
+[data-reveal] {
+  --motion-reveal-delay: 0ms;
+  --motion-stagger-index: 0;
+}
+
+[data-reveal='fade-up'] {
+  --motion-reveal-effect: osp-fade-in-up;
+}
+
+[data-reveal='slide-up'] {
+  --motion-reveal-effect: osp-slide-up;
+}
+
+[data-reveal='zoom-in'] {
+  --motion-start-scale: .84;
+  --motion-reveal-effect: osp-zoom-in;
+}
+
+[data-reveal-delay='short'] {
+  --motion-reveal-delay: var(--motion-delay-short);
+}
+
+[data-reveal-delay='medium'] {
+  --motion-reveal-delay: var(--motion-delay-medium);
+}
+
+[data-reveal-delay='map'] {
+  --motion-reveal-delay: var(--motion-delay-map);
+}
+
+[data-reveal-delay='long'] {
+  --motion-reveal-delay: var(--motion-delay-long);
+}
+
+.motion-marker {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .osp-arrow {
+    transition: translate var(--motion-duration-action) var(--motion-ease-enter);
+  }
+
+  :is(a, button):is(:hover, :focus-visible) .osp-arrow {
+    translate: 3px 0;
+  }
+
+  main :is(button[type='submit'], .hero-action, a.bg-osp-blue) {
+    transition: background-color var(--motion-duration-action), color var(--motion-duration-action),
+      box-shadow var(--motion-duration-hover) var(--motion-ease-enter);
+  }
+
+  main :is(button[type='submit'], .hero-action, a.bg-osp-blue):is(:hover, :focus-visible) {
+    box-shadow: 0 5px 16px rgb(3 30 69 / 16%), inset 0 0 0 1px rgb(255 255 255 / 28%);
+  }
+
+  footer a {
+    transition: color var(--motion-duration-hover);
+  }
+
+  footer a:is(:hover, :focus-visible) {
+    color: var(--color-osp-pale-accent);
+  }
+
+  .motion-marker::after {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 6px;
+    background: white;
+    animation: osp-marker var(--motion-duration-marker) linear var(--motion-delay-short) infinite backwards;
+    content: '';
+  }
+}

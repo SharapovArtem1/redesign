@@ -1,0 +1,17 @@
+node_modules/
+.nuxt/
+.output/
+/dist
+.env
+.env.*
+!.env.example
+
+# Local configuration and verification artifacts
+.codex/
+.vscode/
+.DS_Store
+playwright-report/
+test-results/
+coverage/
+*.log
+*.tsbuildinfo
