@@ -42,37 +42,39 @@ function activateArrow(event: MouseEvent, step: number) {
   <section
     aria-label="Сертификация персонала"
     aria-roledescription="карусель"
-    class="hero relative isolate grid overflow-x-clip min-h-[530px] items-end bg-osp-ink px-4 pt-20 pb-14 md:min-h-[640px] md:px-20 lg:min-h-[773px] lg:pb-[47px]"
+    class="hero relative isolate grid overflow-x-clip items-end bg-osp-ink md:min-h-[640px] md:px-20 md:pt-20 md:pb-14 lg:min-h-[773px] lg:pb-[47px]"
   >
-    <template v-for="(item, index) in slides" :key="item.image">
-      <picture
-        v-if="index === 0 || secondImageRequested"
-        :data-visible="index === current && (index === 0 || secondImageReady)"
-        class="absolute inset-0 -z-20"
-        :class="{ 'hero-photo-overlay': index > 0 }"
-      >
-        <source
-          media="(max-width: 40rem)"
-          :srcset="heroSrcset(item.image, [720, 1080], '-mobile')"
-          sizes="660px"
-          type="image/webp"
+    <div class="hero-visual relative isolate aspect-[8/5] md:absolute md:inset-0 md:-z-10 md:aspect-auto">
+      <template v-for="(item, index) in slides" :key="item.image">
+        <picture
+          v-if="index === 0 || secondImageRequested"
+          :data-visible="index === current && (index === 0 || secondImageReady)"
+          class="absolute inset-0 -z-20"
+          :class="{ 'hero-photo-overlay': index > 0 }"
         >
-        <img
-          :src="publicAsset(`/osp-media/v1/${item.image}-1440.webp`)"
-          :srcset="heroSrcset(item.image, [1440, 1920])"
-          sizes="100vw"
-          :fetchpriority="index === 0 ? 'high' : 'auto'"
-          alt=""
-          width="1920"
-          height="1080"
-          class="hero-photo size-full object-cover lg:object-top"
-          @load="index === 1 && (secondImageReady = true)"
-        >
-      </picture>
-    </template>
-    <div aria-hidden="true" class="absolute inset-0 -z-10 hero-shade" />
+          <source
+            media="(width < 48rem)"
+            :srcset="heroSrcset(item.image, [720, 1080], '-mobile')"
+            sizes="100vw"
+            type="image/webp"
+          >
+          <img
+            :src="publicAsset(`/osp-media/v1/${item.image}-1440.webp`)"
+            :srcset="heroSrcset(item.image, [1440, 1920])"
+            sizes="100vw"
+            :fetchpriority="index === 0 ? 'high' : 'auto'"
+            alt=""
+            width="1920"
+            height="1080"
+            class="hero-photo size-full object-cover object-top md:object-center lg:object-top"
+            @load="index === 1 && (secondImageReady = true)"
+          >
+        </picture>
+      </template>
+      <div aria-hidden="true" class="absolute inset-0 -z-10 hero-shade" />
+    </div>
 
-    <div class="mx-auto w-full max-w-[918px] rounded-3xl border border-white/18 bg-[#123950]/65 px-5 py-8 text-center text-white backdrop-blur-[7px] sm:px-8 lg:px-14 lg:py-[46px]">
+    <div class="mx-auto w-full max-w-[918px] bg-[#123950] px-5 pt-6 pb-8 text-center text-white sm:px-8 md:rounded-3xl md:border md:border-white/18 md:bg-[#123950]/65 md:py-8 md:backdrop-blur-[7px] lg:px-14 lg:py-[46px]">
       <span aria-hidden="true" class="mx-auto mb-4 block h-[3px] w-[45px] rounded-full bg-osp-pale-accent lg:mb-7" />
       <h1 class="relative -top-0.5 mx-auto grid max-w-[810px] grid-cols-1 text-[clamp(1.7rem,5vw,3.625rem)] leading-[1.19] font-bold tracking-[-0.012em] wrap-anywhere text-balance max-[359px]:text-[22px]">
         <span
@@ -83,7 +85,7 @@ function activateArrow(event: MouseEvent, step: number) {
         >{{ item.title }}</span>
       </h1>
       <p class="sr-only" role="status">{{ slides[current]?.title }}</p>
-      <div :key="appearance" class="mt-6 flex flex-wrap justify-center gap-3">
+      <div :key="appearance" class="mx-auto mt-5 grid w-full max-w-[320px] gap-3 md:mt-6 md:flex md:max-w-none md:flex-wrap md:justify-center">
         <NuxtLink
           :to="ospLinks.applicants.to"
           class="hero-action hero-action-from-left inline-flex min-h-13 items-center justify-center gap-[10px] rounded-[9px] bg-white px-4 text-sm lg:min-w-[254px] font-semibold text-osp-blue hover:bg-osp-light motion-safe:transition-colors"
@@ -143,7 +145,7 @@ function activateArrow(event: MouseEvent, step: number) {
 }
 
 .hero-arrow {
-  top: 24px;
+  top: calc(62.5vw - 56px);
   display: grid;
   width: 44px;
   height: 44px;
@@ -206,6 +208,12 @@ function activateArrow(event: MouseEvent, step: number) {
 
   .hero-action:focus-visible {
     animation: none;
+  }
+}
+
+@media (width < 48rem) {
+  .hero-shade {
+    background: linear-gradient(180deg, transparent 62%, rgb(3 28 58 / 45%));
   }
 }
 
